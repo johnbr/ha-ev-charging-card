@@ -28,7 +28,7 @@ If HACS doesn't list it yet, add it as a custom repository instead: HACS → **�
 1. Download `ev-charging-card.js` from the latest [release](https://github.com/johnbr/ha-ev-charging-card/releases).
 2. Put it in `/config/www/` (served as `/local/`). Not under `www/community/`: that directory
    belongs to HACS, which serves it as `/hacsfiles/` only when HACS is installed.
-3. Settings → Dashboards → ⋮ → Resources → add `/local/ev-charging-card.js?v=0.2.1` as
+3. Settings → Dashboards → ⋮ → Resources → add `/local/ev-charging-card.js?v=0.3.0` as
    **JavaScript Module**. Change the `?v=` on every update, or browsers keep the old card.
 
 ## Configuration
@@ -59,11 +59,15 @@ charging_type_map:
 | `soc_precision` | number | no | Decimal places for the current SoC label, `0`–`3` (default `1`, e.g. `19.2%`) |
 | `charge_limit` | entity | no | Target SoC % — drawn as a marker on the bar. Pick the entity that reflects changes fastest without dropping out; see the [Tesla tip](#example--tesla-via-tesla_telemetry) on merging polled + telemetry sources |
 | `power` | entity | no | Charging power sensor (kW; W also accepted) |
+| `voltage` | entity | no | Charger voltage (V). With `current`, an AC charge shows `242 V · 40 A` in place of the kW figure |
+| `current` | entity | no | Charger current (A). Used only together with `voltage` |
 | `energy_added` | entity | no | Energy added this session (kWh; Wh accepted) |
 | `time_remaining` | entity | no | Minutes to full, hours, or `H:MM` string |
 | `charging_state` | entity | no | Binary/enum sensor — `on`, `true`, `charging`, or `starting` shows active visuals |
 | `charging_type` | entity | no | State of this entity is looked up in `charging_type_map` to set the title |
 | `charging_type_map` | object | no | Map of entity state → title. `default` is the fallback |
+
+On a DC fast charge (`charging_type` reads `Supercharger`, `Fast`, `CHAdeMO`, `Combo` or `GB`) the card always shows kW. Otherwise, if `voltage` and `current` are both set and both read above zero, it shows volts and amps instead; when either is missing or zero (a polled value that hasn't caught up with a new session) it falls back to `power`.
 | `title_override` | string | no | If set, used verbatim as the title |
 | `name` | string | no | Same as `title_override`, and wins if both are set |
 | `idle_title` | string | no | Title while not charging (default `Not Plugged In`) |
