@@ -1,6 +1,7 @@
 import type { HomeAssistant } from 'custom-card-helpers';
 import {
   ACTIVE_CHARGING_STATES,
+  DC_CHARGING_TYPES,
   DEFAULT_IDLE_TITLE,
   DEFAULT_TITLE_MAP,
   UNAVAILABLE_STATES,
@@ -58,6 +59,29 @@ export function formatPower(read: EntityRead | null): string | null {
   const value = unit.toLowerCase() === 'w' ? read.numeric / 1000 : read.numeric;
   const decimals = Math.abs(value) >= 10 ? 0 : 1;
   return `${value.toFixed(decimals)} kW`;
+}
+
+// "242 V · 40 A" — null unless BOTH read a positive number, so a polled pair
+// that still says 0 at the start of a charge falls back to the kW figure.
+export function formatVoltsAmps(
+  volts: EntityRead | null,
+  amps: EntityRead | null,
+): string | null {
+  if (!volts || !volts.available || volts.numeric == null || volts.numeric <= 0) return null;
+  if (!amps || !amps.available || amps.numeric == null || amps.numeric <= 0) return null;
+  return `${Math.round(volts.numeric)} V · ${Math.round(amps.numeric)} A`;
+}
+
+// True when charging_type reports a DC fast charger. An unset, unknown or
+// unavailable charging_type counts as AC.
+export function isDcCharging(
+  config: EvChargingCardConfig,
+  hass: HomeAssistant | undefined,
+): boolean {
+  if (!config.charging_type) return false;
+  const read = readEntity(hass, config.charging_type);
+  if (!read || !read.available) return false;
+  return DC_CHARGING_TYPES.has(read.state);
 }
 
 export function formatEnergy(read: EntityRead | null): string | null {

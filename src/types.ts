@@ -8,6 +8,8 @@ export interface EvChargingCardConfig extends LovelaceCardConfig {
   soc_precision?: number;
   charge_limit?: string;
   power?: string;
+  voltage?: string;
+  current?: string;
   energy_added?: string;
   time_remaining?: string;
   charging_state?: string;

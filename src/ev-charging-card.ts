@@ -10,7 +10,9 @@ import {
   formatDuration,
   formatEnergy,
   formatPower,
+  formatVoltsAmps,
   isCharging,
+  isDcCharging,
   readEntity,
   resolveDecimals,
   resolveTitle,
@@ -99,7 +101,17 @@ export class EvChargingCard extends LitElement implements LovelaceCard {
     const chargingRead = readEntity(this.hass, this._config.charging_state);
     const active = isCharging(chargingRead);
 
-    const power = active ? formatPower(readEntity(this.hass, this._config.power)) : null;
+    // On an AC (non-DC) charge, voltage × current replaces the kW figure when
+    // both entities are configured and reading; otherwise kW as before.
+    const voltsAmps =
+      active && !isDcCharging(this._config, this.hass)
+        ? formatVoltsAmps(
+            readEntity(this.hass, this._config.voltage),
+            readEntity(this.hass, this._config.current),
+          )
+        : null;
+    const power =
+      voltsAmps ?? (active ? formatPower(readEntity(this.hass, this._config.power)) : null);
     const energy = active ? formatEnergy(readEntity(this.hass, this._config.energy_added)) : null;
     const eta = active ? formatDuration(readEntity(this.hass, this._config.time_remaining)) : null;
 

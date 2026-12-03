@@ -1,4 +1,4 @@
-export const CARD_VERSION = '0.2.1';
+export const CARD_VERSION = '0.3.0';
 
 export const CARD_TYPE = 'ev-charging-card';
 export const EDITOR_TYPE = 'ev-charging-card-editor';
@@ -12,6 +12,11 @@ export const DEFAULT_TITLE_MAP: Record<string, string> = {
   AC: 'Charging',
   default: 'Charging',
 };
+
+// charging_type states that mean a DC fast charger. On anything else (AC,
+// or no charging_type at all) the card shows voltage × current instead of kW
+// when both `voltage` and `current` are configured and reading above zero.
+export const DC_CHARGING_TYPES = new Set(['Supercharger', 'Fast', 'CHAdeMO', 'Combo', 'GB']);
 
 export const DEFAULT_IDLE_TITLE = 'Not Plugged In';
 
