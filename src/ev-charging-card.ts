@@ -2,7 +2,13 @@ import { LitElement, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant, LovelaceCard, LovelaceCardEditor } from 'custom-card-helpers';
 
-import { CARD_TYPE, CARD_VERSION, DEFAULT_SOC_PRECISION, EDITOR_TYPE } from './const';
+import {
+  CARD_TYPE,
+  CARD_VERSION,
+  DEFAULT_ENERGY_PRECISION,
+  DEFAULT_SOC_PRECISION,
+  EDITOR_TYPE,
+} from './const';
 import { cardStyles } from './styles';
 import type { EvChargingCardConfig } from './types';
 import {
@@ -112,7 +118,13 @@ export class EvChargingCard extends LitElement implements LovelaceCard {
         : null;
     const power =
       voltsAmps ?? (active ? formatPower(readEntity(this.hass, this._config.power)) : null);
-    const energy = active ? formatEnergy(readEntity(this.hass, this._config.energy_added)) : null;
+    const energyDecimals = resolveDecimals(
+      this._config.energy_precision,
+      DEFAULT_ENERGY_PRECISION,
+    );
+    const energy = active
+      ? formatEnergy(readEntity(this.hass, this._config.energy_added), energyDecimals)
+      : null;
     const eta = active ? formatDuration(readEntity(this.hass, this._config.time_remaining)) : null;
 
     return html`

@@ -37,6 +37,10 @@ const SCHEMA = [
     selector: { entity: { domain: ['sensor'], device_class: 'energy' } },
   },
   {
+    name: 'energy_precision',
+    selector: { number: { min: 0, max: 3, step: 1, mode: 'box' } },
+  },
+  {
     name: 'time_remaining',
     selector: { entity: { domain: ['sensor'] } },
   },
@@ -90,6 +94,7 @@ export class EvChargingCardEditor extends LitElement implements LovelaceCardEdit
       voltage: 'Charger voltage (V) — with current, replaces kW on AC charging',
       current: 'Charger current (A) — with voltage, replaces kW on AC charging',
       energy_added: 'Energy added (kWh)',
+      energy_precision: 'Energy-added decimals (0–3)',
       time_remaining: 'Time remaining',
       charging_state: 'Charging active sensor',
       charging_type: 'Charging type sensor (for dynamic title)',

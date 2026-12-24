@@ -22,6 +22,7 @@ export const DEFAULT_IDLE_TITLE = 'Not Plugged In';
 
 // Decimal places shown for the current state-of-charge label (e.g. 19.2%).
 export const DEFAULT_SOC_PRECISION = 1;
+export const DEFAULT_ENERGY_PRECISION = 1;
 
 export const ACTIVE_CHARGING_STATES = new Set([
   'on',

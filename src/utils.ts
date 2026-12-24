@@ -84,11 +84,11 @@ export function isDcCharging(
   return DC_CHARGING_TYPES.has(read.state);
 }
 
-export function formatEnergy(read: EntityRead | null): string | null {
+export function formatEnergy(read: EntityRead | null, decimals: number): string | null {
   if (!read || !read.available || read.numeric == null) return null;
   const unit = (read.unit ?? 'kWh').toString();
   const value = unit.toLowerCase() === 'wh' ? read.numeric / 1000 : read.numeric;
-  return `${value.toFixed(1)} kWh`;
+  return `${value.toFixed(decimals)} kWh`;
 }
 
 export function formatDuration(read: EntityRead | null): string | null {
