@@ -28,7 +28,7 @@ If HACS doesn't list it yet, add it as a custom repository instead: HACS → **�
 1. Download `ev-charging-card.js` from the latest [release](https://github.com/johnbr/ha-ev-charging-card/releases).
 2. Put it in `/config/www/` (served as `/local/`). Not under `www/community/`: that directory
    belongs to HACS, which serves it as `/hacsfiles/` only when HACS is installed.
-3. Settings → Dashboards → ⋮ → Resources → add `/local/ev-charging-card.js?v=0.3.0` as <!-- x-release-please-version -->
+3. Settings → Dashboards → ⋮ → Resources → add `/local/ev-charging-card.js?v=0.4.0` as <!-- x-release-please-version -->
    **JavaScript Module**. Change the `?v=` on every update, or browsers keep the old card.
 
 ## Configuration
