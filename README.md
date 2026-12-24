@@ -62,6 +62,7 @@ charging_type_map:
 | `voltage` | entity | no | Charger voltage (V). With `current`, an AC charge shows `242 V · 40 A` in place of the kW figure |
 | `current` | entity | no | Charger current (A). Used only together with `voltage` |
 | `energy_added` | entity | no | Energy added this session (kWh; Wh accepted) |
+| `energy_precision` | number | no | Decimal places for the energy added, `0`–`3` (default `1`, e.g. `12.3 kWh`) |
 | `time_remaining` | entity | no | Minutes to full, hours, or `H:MM` string |
 | `charging_state` | entity | no | Binary/enum sensor — `on`, `true`, `charging`, or `starting` shows active visuals |
 | `charging_type` | entity | no | State of this entity is looked up in `charging_type_map` to set the title |
